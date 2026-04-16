@@ -1,0 +1,63 @@
+{
+  "name": "memory-safe",
+  "version": "0.1.0",
+  "description": "MCP memory server for Claude Code — knowledge graph in SQLite, local ONNX embeddings, token-budgeted retrieval",
+  "type": "module",
+  "main": "dist/src/index.js",
+  "bin": {
+    "memory-safe": "dist/src/index.js"
+  },
+  "files": [
+    "dist/src/",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "postbuild": "node -e \"const fs=require('fs');const f='dist/src/index.js';const c=fs.readFileSync(f,'utf8');if(!c.startsWith('#!')){fs.writeFileSync(f,'#!/usr/bin/env node\\n'+c);}fs.chmodSync(f,0o755);\"",
+    "prepublishOnly": "npm run build",
+    "dev": "tsc --watch",
+    "start": "node dist/src/index.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "bench:overhead": "node dist/bench/measure-overhead.js",
+    "bench": "node dist/bench/suite.js",
+    "bench:compare": "node dist/bench/comparison.js"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "memory",
+    "claude",
+    "claude-code",
+    "knowledge-graph",
+    "embeddings",
+    "sqlite",
+    "onnx",
+    "semantic-search"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/eljoesb/memory-safe.git"
+  },
+  "homepage": "https://github.com/eljoesb/memory-safe#readme",
+  "bugs": {
+    "url": "https://github.com/eljoesb/memory-safe/issues"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@huggingface/transformers": "^3.4.0",
+    "@modelcontextprotocol/sdk": "^1.12.0",
+    "js-tiktoken": "^1.0.19",
+    "sql.js": "^1.12.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.3",
+    "typescript": "^5.8.3",
+    "vitest": "^3.1.0"
+  }
+}

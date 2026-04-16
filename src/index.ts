@@ -1,0 +1,41 @@
+import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import { getDb, closeDb } from "./db/connection.js";
+import { runMigrations } from "./db/schema.js";
+import { createServer } from "./server.js";
+import { initTelemetry, logError } from "./utils/telemetry.js";
+
+async function main(): Promise<void> {
+  // Parse CLI args
+  const args = process.argv.slice(2);
+  const telemetry = args.includes("--telemetry");
+  const dbPathArg = args.find((a) => a.startsWith("--db="));
+  const dbPath = dbPathArg ? dbPathArg.split("=")[1] : undefined;
+
+  initTelemetry(telemetry);
+
+  try {
+    // Initialize database
+    const db = await getDb(dbPath);
+    runMigrations(db);
+
+    // Create and start MCP server
+    const server = createServer(db);
+    const transport = new StdioServerTransport();
+    await server.connect(transport);
+
+    // Graceful shutdown
+    const shutdown = (): void => {
+      closeDb();
+      process.exit(0);
+    };
+
+    process.on("SIGINT", shutdown);
+    process.on("SIGTERM", shutdown);
+    process.on("SIGHUP", shutdown);
+  } catch (err) {
+    logError("main", `Fatal: ${err}`);
+    process.exit(1);
+  }
+}
+
+main();

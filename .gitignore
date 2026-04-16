@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.db
+*.db-journal
+.memory-safe/
+*.tsbuildinfo
+.DS_Store
+*.log
+.claude
+.claude-plugin
