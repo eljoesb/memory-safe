@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "memory-safe": {
+      "command": "npx",
+      "args": ["-y", "memory-safe"]
+    }
+  }
+}

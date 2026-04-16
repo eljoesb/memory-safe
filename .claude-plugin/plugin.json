@@ -1,0 +1,18 @@
+{
+  "name": "memory-safe",
+  "description": "Persistent memory for Claude Code — semantic search, knowledge graph, token-budgeted retrieval. All local, no API keys.",
+  "version": "0.1.0",
+  "author": {
+    "name": "eljoesb"
+  },
+  "homepage": "https://github.com/eljoesb/memory-safe",
+  "repository": "https://github.com/eljoesb/memory-safe",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "memory",
+    "knowledge-graph",
+    "embeddings",
+    "semantic-search"
+  ]
+}

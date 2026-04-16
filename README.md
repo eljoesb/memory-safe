@@ -16,15 +16,28 @@ Claude Code forgets everything between sessions. memory-safe gives it persistent
 
 ## Install
 
-```bash
-npm install memory-safe
-```
-
 Requires Node.js 20+.
 
-## Setup with Claude Code
+### Claude Code (recommended)
 
-Add to your Claude Code MCP configuration (`~/.claude/claude_desktop_config.json`):
+One command — adds memory-safe as an MCP server directly:
+
+```bash
+claude mcp add memory-safe -- npx -y memory-safe
+```
+
+### Claude Code Plugin
+
+Install as a plugin from the GitHub repo:
+
+```bash
+claude plugin marketplace add eljoesb/memory-safe
+claude plugin install memory-safe@eljoesb/memory-safe
+```
+
+### Manual configuration
+
+Add to your Claude Code MCP config (`~/.claude.json` or project `.claude/settings.json`):
 
 ```json
 {
@@ -37,7 +50,7 @@ Add to your Claude Code MCP configuration (`~/.claude/claude_desktop_config.json
 }
 ```
 
-Or with a custom database path:
+With a custom database path:
 
 ```json
 {
@@ -48,6 +61,27 @@ Or with a custom database path:
     }
   }
 }
+```
+
+### Claude Desktop
+
+Add to `~/Library/Application Support/Claude/claude_desktop_config.json` (macOS) or `%APPDATA%\Claude\claude_desktop_config.json` (Windows):
+
+```json
+{
+  "mcpServers": {
+    "memory-safe": {
+      "command": "npx",
+      "args": ["-y", "memory-safe"]
+    }
+  }
+}
+```
+
+### npm
+
+```bash
+npm install memory-safe
 ```
 
 Default database location: `~/.memory-safe/memory.db`
